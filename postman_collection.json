@@ -1,0 +1,12 @@
+{
+  "info": {"name":"Task Tracker API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"baseUrl","value":"http://localhost:8080"},{"key":"token","value":""},{"key":"projectId","value":""},{"key":"taskId","value":""}],
+  "item": [
+    {"name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"alice@example.com\",\"password\":\"Password123!\",\"name\":\"Alice\"}"},"url":{"raw":"{{baseUrl}}/api/auth/register","host":["{{baseUrl}}"],"path":["api","auth","register"]}}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"alice@example.com\",\"password\":\"Password123!\"}"},"url":{"raw":"{{baseUrl}}/api/auth/login","host":["{{baseUrl}}"],"path":["api","auth","login"]}}},
+    {"name":"Create Project","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Engineering\",\"description\":\"Team project\"}"},"url":{"raw":"{{baseUrl}}/api/projects","host":["{{baseUrl}}"],"path":["api","projects"]}}},
+    {"name":"Create Task","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"title\":\"Implement login\",\"description\":\"Add JWT authentication\",\"dueDate\":\"2026-09-01\",\"projectId\":\"{{projectId}}\"}"},"url":{"raw":"{{baseUrl}}/api/tasks","host":["{{baseUrl}}"],"path":["api","tasks"]}}},
+    {"name":"My Tasks","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/api/tasks?status=OPEN&q=login&page=0&size=20&sort=createdAt","host":["{{baseUrl}}"],"path":["api","tasks"],"query":[{"key":"status","value":"OPEN"},{"key":"q","value":"login"},{"key":"page","value":"0"},{"key":"size","value":"20"},{"key":"sort","value":"createdAt"}]}}},
+    {"name":"Complete Task","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/api/tasks/{{taskId}}/complete","host":["{{baseUrl}}"],"path":["api","tasks","{{taskId}}","complete"]}}}
+  ]
+}
