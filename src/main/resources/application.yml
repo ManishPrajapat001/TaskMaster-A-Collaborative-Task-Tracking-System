@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tasktracker}
+    username: ${DB_USERNAME:tasktracker}
+    password: ${DB_PASSWORD:tasktracker}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+server:
+  port: ${PORT:8080}
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-secret-to-a-long-random-value-at-least-32-bytes}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  storage:
+    upload-dir: ${UPLOAD_DIR:./uploads}
+  ai:
+    enabled: ${AI_ENABLED:false}
+    endpoint: ${AI_ENDPOINT:http://localhost:11434/api/generate}
+    model: ${AI_MODEL:llama3.2}
