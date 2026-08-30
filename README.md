@@ -96,12 +96,4 @@ By default, `GET /api/tasks` with no filters returns tasks assigned to the authe
 5. User B lists tasks and receives an assignment notification.
 6. User B comments, uploads an attachment, and marks the task complete.
 
-## Production hardening still recommended
 
-- Use Flyway/Liquibase instead of `ddl-auto: update`.
-- Store uploads in S3/object storage rather than local disk.
-- Add refresh tokens and server-side revocation for immediate logout.
-- Add rate limiting, audit logging, malware scanning for uploads, and stricter CORS.
-- Add integration tests with Testcontainers PostgreSQL.
-- Add OpenAPI/Swagger documentation.
-- Use a managed AI provider or secured internal inference service for production AI calls.
